@@ -46,6 +46,7 @@ const props = {
   exclude_occupation_ids: joboProps.excludeOccupationIds,
   company_categories: joboProps.companyCategories,
   exclude_company_categories: joboProps.excludeCompanyCategories,
+  company_is_agency: joboProps.agencyJobs,
   description_format: joboProps.descriptionFormat,
 }
 

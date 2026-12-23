@@ -198,6 +198,19 @@ const excludeCompanyCategories = enumList({
   advanced: true,
 })
 
+const agencyJobs = Property.StaticDropdown<boolean, false>({
+  displayName: 'Staffing Agency Jobs',
+  description: 'Leave out jobs that recruitment and staffing agencies post for other employers, or return only those. Empty returns all jobs.',
+  required: false,
+  advanced: true,
+  options: {
+    options: [
+      { label: 'Leave out', value: false },
+      { label: 'Only agency jobs', value: true },
+    ],
+  },
+})
+
 const jobCategories = taxonomyList({
   displayName: 'Job Categories',
   description: `Occupation categories, such as Healthcare. ${FILTER_NOTE}`,
@@ -408,6 +421,7 @@ export const joboProps = {
   excludeIndustries,
   companyCategories,
   excludeCompanyCategories,
+  agencyJobs,
   jobCategories,
   excludeJobCategories,
   jobSubcategories,

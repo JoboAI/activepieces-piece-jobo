@@ -54,7 +54,7 @@ because a saved flow keeps the text it was built with.
 
 Filters: query, location, companies (and exclude), sources, skills (and exclude), work model, employment type,
 experience level, language, industries (and exclude), job categories / subcategories / occupations (and
-excludes), company categories (and exclude), salary range, posted after / before, discovered after / before (the
+excludes), company categories (and exclude), staffing agency jobs, salary range, posted after / before, discovered after / before (the
 time Jobo first indexed the job), search descriptions, sort, description format, Maximum Jobs (default 10, max 100)
 and Page. It refuses to run with no filter, because an empty search returns and bills the first page of the whole
 index. It returns an array of flat job records (`id`, `title`, `company_name`, `city`, `salary_min`, ... , one level

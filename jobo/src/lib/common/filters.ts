@@ -68,6 +68,8 @@ function toFeedBody(values: Values): JobFeedParams {
     exclude: toList(values['exclude_company_categories']),
   })
   if (companyCategories) body.company_categories = companyCategories
+  const agency = readBoolean({ values, key: 'company_is_agency' })
+  if (agency !== undefined) body.company_is_agency = agency
   const jobCategories = pair({ include: toList(values['job_categories']), exclude: toList(values['exclude_job_categories']) })
   if (jobCategories) body.job_categories = jobCategories
   const jobSubcategories = pair({
@@ -212,6 +214,7 @@ export const joboFilters = {
   toFeedBody,
   requireNarrowingFilter,
   requireAnyFilter,
+  readBoolean,
   readPageSize,
   readPage,
 }

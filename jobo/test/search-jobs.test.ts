@@ -99,11 +99,21 @@ describe('Search Jobs', () => {
     ])
   })
 
+  test('sends the agency filter for both choices', async () => {
+    const { requests } = mockApi(() => ({ body: { jobs: [] } }))
+    await run({ q: 'nurse', company_is_agency: false })
+    await run({ company_is_agency: true })
+    expect(requests.map((request) => request.body)).toEqual([
+      { queries: ['nurse'], company_is_agency: false, page: 1, page_size: 10, include_facets: [] },
+      { company_is_agency: true, page: 1, page_size: 10, include_facets: [] },
+    ])
+  })
+
   test('offers every search filter of the connector contract as a property', () => {
     const contractKeys = [
       'q', 'location', 'sources', 'companies', 'exclude_companies', 'work_model', 'employment_type', 'experience_level',
       'language', 'skills', 'exclude_skills', 'industries', 'exclude_industries', 'company_categories',
-      'exclude_company_categories', 'job_categories', 'exclude_job_categories', 'job_subcategories',
+      'exclude_company_categories', 'company_is_agency', 'job_categories', 'exclude_job_categories', 'job_subcategories',
       'exclude_job_subcategories', 'occupation_ids', 'exclude_occupation_ids', 'min_salary_usd', 'max_salary_usd',
       'posted_after', 'posted_before', 'discovered_after', 'discovered_before', 'search_description', 'sort',
       'description_format',
