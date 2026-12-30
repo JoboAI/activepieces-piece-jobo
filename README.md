@@ -99,7 +99,7 @@ ID, Find Company, Geocode Location and these two (plus the Custom API Call).
   other call), with a local copy of the signals filter list, type labels and summary wording. `test/hiring-signals.test.ts`
   checks the local lists against the contract's values, written into the test so it runs without the contracts folder.
 - **Errors.** Never retried: a 402 names the signal price and the top-up link; a 403 `account_key_required` asks for an
-  account API key; a sandbox key is told signals need a live key; a 429 carries the wait. A 5xx, a timeout or a lost
+  account API key; a 429 carries the wait. A 5xx, a timeout or a lost
   connection is reported as not retried, because the API settles the charge before it answers and a second read
   would pay again. Leave the step's retry-on-failure setting off for the same reason.
 - **Trigger.** To be told about new signals, use the New Hiring Signal trigger below rather than List Hiring Signals
@@ -141,7 +141,7 @@ without it answers `400` naming `sort`, and the trigger reports that error.
   each time sample data is loaded, and a real read would bill a signal each time. The sample goes through the same
   flattening as real signals, so a flow mapped on it maps the same fields. The filters are still checked.
 - **Output.** One flat signal record per signal, the same shape as an item of `signals` from List Hiring Signals.
-- **Errors.** Not retried, with the actions' messages: 402, 403 `account_key_required`, the sandbox 404, 429, 5xx
+- **Errors.** Not retried, with the actions' messages: 402, 403 `account_key_required`, 429, 5xx
   and lost connections. A failed check leaves the stored position untouched.
 
 ### New Job trigger
@@ -303,7 +303,7 @@ server that pages in `created_asc` order on `(created_at, id)`.
   cursor and the next checks continue with it and the same `created_after` until the end; an old batch of 30 signals
   sharing one `created_at` arrives once across 4 checks; an empty check changes nothing; a refused cursor falls back to
   the watermark once; a failure on the second page saves nothing and the next check repeats the read; 402, 403, the
-  sandbox 404, 429, 500 and a lost connection, none retried; no narrowing filter is refused in `onEnable`, `run` and
+  429, 500 and a lost connection, none retried; no narrowing filter is refused in `onEnable`, `run` and
   `test` before any request; the sample is free and has the keys of a real signal.
 - Mutations: keeping `created_after` at the watermark while a cursor is held failed 3 tests; removing the refused-cursor
   fallback failed 3 tests.
@@ -372,7 +372,7 @@ versions (`--legacy-peer-deps`; `bun install` over the same workspace did not fi
 The 66 tests mock `httpClient.sendRequest` (no network). Per file: auth validation (6), error mapping (8), Search
 Jobs (7), Get Job / Find Company / Geocode (12), dropdowns (9), trigger (15), piece definition, output and filters
 (9). They cover, for every action and the trigger: the request method, URL, `X-Api-Key` and `X-Jobo-Client`
-headers and body; no request at all when input is refused; and 401, 402, 429 (plus 503, a sandbox refusal and a
+headers and body; no request at all when input is refused; and 401, 402, 429 (plus 503 and a
 network failure) turning into readable errors, with the 402 top-up link taken from the response body and no retry.
 For the trigger: the narrowing guard in `onEnable`, `test` and `run`; the window starting at the moment the flow
 was turned on; dedupe across polls; the watermark advancing; a late-indexed job delivered once; a pre-existing job

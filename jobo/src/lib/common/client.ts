@@ -211,7 +211,7 @@ function readString({ body, key }: { body: unknown, key: string }): string | nul
 const transport: Transport = { request: sendThroughHttpClient }
 
 const INVALID_KEY_MESSAGE =
-  'That does not look like a Jobo API key. Keys start with jbe_live_ or jbe_test_ and are 74 characters long. ' +
+  'That does not look like a Jobo API key. Keys start with jbe_live_ and are 74 characters long. ' +
   `Create one at ${joboConstants.API_KEYS_URL}`
 
 const NOT_RETRIED = 'The step was not retried, because the signals may already have been billed and reading them again bills them again.'
